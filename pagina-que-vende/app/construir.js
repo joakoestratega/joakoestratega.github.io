@@ -37,7 +37,7 @@ a{color:inherit}
 
 const EDITOR_JS = `
 document.addEventListener('input',e=>{const el=e.target.closest('[data-ruta]');if(el)parent.postMessage({tipo:'texto',ruta:el.dataset.ruta,valor:el.innerText},'*')});
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a)e.preventDefault();const f=e.target.closest('[data-slot]');if(f&&!e.target.closest('[data-ruta]'))parent.postMessage({tipo:'foto',slot:f.dataset.slot},'*')});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.classList.contains('wa-flota'))return;if(a)e.preventDefault();const f=e.target.closest('[data-slot]');if(f&&!e.target.closest('[data-ruta]'))parent.postMessage({tipo:'foto',slot:f.dataset.slot},'*')});
 addEventListener('scroll',()=>parent.postMessage({tipo:'scroll',y:scrollY},'*'),{passive:true});
 addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.tipo==='ir')scrollTo(0,+e.data.y||0)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-ruta]')&&!e.shiftKey){e.preventDefault();e.target.blur()}});
