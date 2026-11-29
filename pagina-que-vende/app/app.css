@@ -282,3 +282,5 @@ h2 em,h1 em{font-style:normal;color:var(--ac)}
 .wa-edit h4{font-size:15px}.wa-edit label{display:grid;gap:4px;font-size:13px}
 .wa-edit #wa-num{padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:inherit}
 .wa-edit .wa-check{display:flex;align-items:center;gap:8px;cursor:pointer}
+.vista-acc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-ver{padding:9px 14px;font-size:14px;white-space:nowrap}

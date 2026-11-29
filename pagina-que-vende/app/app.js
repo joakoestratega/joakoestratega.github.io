@@ -431,6 +431,14 @@ function pintarWhatsApp() {
 $('#wa-num').oninput = e => { E.marca.whatsapp = e.target.value; const f = $('#f-marca'); if (f.whatsapp) f.whatsapp.value = e.target.value; clearTimeout(pintarWhatsApp.t); pintarWhatsApp.t = setTimeout(() => { refrescarVista(); guardarProgreso(); }, 600); };
 $('#wa-flota').onchange = e => { E.marca.wa_flotante = e.target.checked ? 'si' : 'no'; const f = $('#f-marca'); if (f.wa_flotante) f.wa_flotante.value = E.marca.wa_flotante; refrescarVista(); guardarProgreso(); };
 
+// Vista previa: la página tal como se publica, en otra pestaña, con todos los botones funcionando.
+$('#b-ver').onclick = () => {
+  const w = window.open('', '_blank');
+  const url = URL.createObjectURL(new Blob([construirPagina(E.final, E.marca, E.fotos, { modo: 'final' })], { type: 'text/html' }));
+  if (w) w.location = url; else location.href = url;
+  if (window.medir) window.medir('vista_previa');
+};
+
 function abrirEditor() {
   ir('p-editor', 5);
   pintarWhatsApp();
