@@ -423,8 +423,17 @@ function refrescarVista() {
   f.srcdoc = htmlVista();
 }
 
+function pintarWhatsApp() {
+  $('#wa-num').value = E.marca.whatsapp || '';
+  $('#wa-flota').checked = E.marca.wa_flotante !== 'no';
+}
+// Cambiar el número o el botón no vuelve a escribir la página: solo la redibuja.
+$('#wa-num').oninput = e => { E.marca.whatsapp = e.target.value; const f = $('#f-marca'); if (f.whatsapp) f.whatsapp.value = e.target.value; clearTimeout(pintarWhatsApp.t); pintarWhatsApp.t = setTimeout(() => { refrescarVista(); guardarProgreso(); }, 600); };
+$('#wa-flota').onchange = e => { E.marca.wa_flotante = e.target.checked ? 'si' : 'no'; const f = $('#f-marca'); if (f.wa_flotante) f.wa_flotante.value = E.marca.wa_flotante; refrescarVista(); guardarProgreso(); };
+
 function abrirEditor() {
   ir('p-editor', 5);
+  pintarWhatsApp();
   refrescarVista();
   pintarFotos();
 }

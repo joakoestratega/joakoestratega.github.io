@@ -92,6 +92,7 @@
       <label>Precio<input name="precio" placeholder="Ej: $45.000"></label>
       <label>Precio antes (si hay descuento)<input name="precio_antes" placeholder="Ej: $60.000"></label>
       <label>WhatsApp (con código de país)<input name="whatsapp" inputmode="tel" placeholder="Ej: 57 300 123 4567"></label>
+      <label>Botón flotante de WhatsApp<select name="wa_flotante"><option value="si">Sí, que salga en mi página</option><option value="no">No</option></select></label>
       <label>Link de pago o de tu producto en Shopify (opcional)<input name="link_compra" type="url" placeholder="Ej: tu link de Wompi, Bold o Mercado Pago"></label>
       <label class="c2">Formulario de pedidos contra entrega (opcional)<input name="formulario" placeholder="Pega el link de tu Google Forms"><small><a href="guias/formulario.html" target="_blank" rel="noopener">Cómo hacer tu formulario en 5 minutos</a>. Va dentro de tu página y cada pedido queda en tu hoja de Google.</small></label>
       <label class="c2">¿Qué te hace diferente?<textarea name="diferencial" rows="2" placeholder="Ej: Lo tostamos el mismo día que lo enviamos"></textarea></label>
@@ -118,6 +119,11 @@
       <div class="tabs"><button class="on" data-tab="fotos" id="tab-fotos">Fotos</button><button data-tab="publicar">Publicar</button></div>
       <div class="aviso" id="revisar-promesas"></div>
       <div class="tab activa" id="t-fotos">
+        <div class="wa-edit" id="wa-edit">
+        <h4>Tu botón de WhatsApp</h4>
+        <label>Tu número, con código de país<input id="wa-num" inputmode="tel" placeholder="Ej: 57 300 123 4567"></label>
+        <label class="wa-check"><input type="checkbox" id="wa-flota" checked> Botón flotante en mi página</label>
+      </div>
         <p class="panel-int">Tu página ya funciona. Cambia las fotos de referencia por las tuyas para que sea 100% tuya.</p>
         <div id="lista-fotos"></div>
       </div>

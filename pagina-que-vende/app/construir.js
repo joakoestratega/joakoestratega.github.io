@@ -112,11 +112,22 @@ function seccionPedido(form, negocio) {
 const PEDIDO_CSS = `.pedido .cont{display:grid;gap:18px;justify-items:center;text-align:center}
 .pedido iframe{width:min(720px,100%);height:1150px;border:0;border-radius:18px;background:#fff}`;
 
+// Botón flotante de WhatsApp con el número de la marca (2026-11-29). Sale salvo que lo apaguen.
+function linkWhatsApp(n) {
+  const num = String(n.whatsapp || '').replace(/\D/g, '');
+  return num.length >= 8 ? `https://wa.me/${num}?text=${encodeURIComponent(`Hola, quiero ${n.nombre ? 'info de ' + n.nombre : 'más información'}`)}` : '';
+}
+function botonFlotante(n) {
+  const wa = n.wa_flotante === 'no' ? '' : linkWhatsApp(n);
+  return wa ? `<a class="wa-flota" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.1-1.8-1.7-3.8-1.7-5.9C5.2 9.9 10 5.2 16 5.2s10.8 4.7 10.8 10.6S22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8s1.9-.8 2.2-1.5.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>` : '';
+}
+const WA_CSS = `.wa-flota{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.wa-flota:hover{transform:scale(1.07)}`;
+
 function linkAccion(n) {
   if (linkFormulario(n)) return '#pedido';
   if (n.link_compra) return n.link_compra;
-  const num = String(n.whatsapp || '').replace(/\D/g, '');
-  if (num) return `https://wa.me/${num}?text=${encodeURIComponent(`Hola, quiero ${n.nombre ? 'info de ' + n.nombre : 'más información'}`)}`;
+  if (linkWhatsApp(n)) return linkWhatsApp(n);
   return '#comprar';
 }
 
@@ -181,9 +192,11 @@ function construirPagina(estilo, negocio = {}, fotos = {}, opciones = {}) {
     if (!donde) { const pie = tipos.indexOf('pie'); donde = pie >= 0 ? pie : partes.length; }
     partes.splice(donde, 0, seccionPedido(form, negocio));
   }
+  const flota = botonFlotante(negocio);
+  if (flota) partes.push(flota);
   const cuerpo = partes.join('\n');
 
-  const css = BASE_CSS + (form ? PEDIDO_CSS : '') + [...cssUsado].map(id => _G.SECCIONES[id].css || '').join('\n') + (modo === 'vista' ? EDITOR_CSS : '');
+  const css = BASE_CSS + (form ? PEDIDO_CSS : '') + (flota ? WA_CSS : '') + [...cssUsado].map(id => _G.SECCIONES[id].css || '').join('\n') + (modo === 'vista' ? EDITOR_CSS : '');
   const raiz = Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(';');
   const titulo = negocio.nombre ? `${negocio.nombre}${negocio.frase ? ' · ' + negocio.frase : ''}` : (estilo.nombre || 'Mi página');
   const desc = (estilo.secciones?.find(s => s.tipo === 'hero')?.datos?.subtitulo) || '';

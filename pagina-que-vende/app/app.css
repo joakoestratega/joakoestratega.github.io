@@ -277,3 +277,8 @@ h2 em,h1 em{font-style:normal;color:var(--ac)}
 .wa-joako{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;background:#25D366;color:#06210F;font-weight:800;font-size:14px;padding:11px 16px;border-radius:99px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
 .wa-joako:hover{filter:brightness(1.05)}
 @media (max-width:600px){.wa-joako span{display:none}.wa-joako{padding:13px}}
+
+.wa-edit{display:grid;gap:8px;align-content:start;padding:14px;border:1px solid rgba(37,211,102,.45);border-radius:14px;margin-bottom:12px}
+.wa-edit h4{font-size:15px}.wa-edit label{display:grid;gap:4px;font-size:13px}
+.wa-edit #wa-num{padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:inherit}
+.wa-edit .wa-check{display:flex;align-items:center;gap:8px;cursor:pointer}
