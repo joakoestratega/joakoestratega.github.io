@@ -187,6 +187,17 @@ function pHistorieta(){
   'Mi producto: '+v('producto','qué vendes')+'\nCómo se ve: '+v('empaque','color del empaque, forma, cómo se usa')+'\nA quién le vendo y qué problema le resuelvo: '+v('cliente','a quién y qué le resuelves')+
   '\nLa persona que sale: '+v('persona','edad, cómo se viste')+'\nDónde está: '+v('lugar','lugar y luz')+(g?'\n\nMi guion:\n'+esc(g):'');
 }
+function pComentarios(){
+  return 'Quiero escribir el guion de un anuncio con las palabras reales de mis clientes, no con palabras inventadas.\n\n'+
+  'Mi producto: '+v('producto','qué vendes')+'\nA quién le vendo y qué problema le resuelvo: '+v('cliente','a quién y qué le resuelves')+'\n\n'+
+  '1. Abre el navegador con mi cuenta secundaria de TikTok, Instagram y YouTube. No uses mi cuenta personal ni la de mi negocio.\n'+
+  '2. Busca en las tres redes videos sobre ese problema, con las palabras que usaría la gente y no con palabras técnicas.\n'+
+  '3. Abre los 10 videos con más comentarios de cada red y lee los comentarios. Ve despacio, como una persona: no des like, no comentes y no sigas a nadie.\n'+
+  '4. Copia textual 30 comentarios donde alguien cuente su problema, lo que ya probó y no le funcionó, o lo que quiere lograr. Con cada uno guarda la red y el link del video. No cambies ni una palabra.\n'+
+  '5. Agrúpalos en: cómo describe el dolor, qué ya probó, qué miedo tiene y qué quiere lograr.\n'+
+  '6. Con esas palabras escríbeme 3 guiones de 30 segundos para un anuncio de '+v('producto','tu producto')+'. Cada frase del guion tiene que salir de un comentario real: márcame al lado de cuál.\n\n'+
+  'Guarda todo en un archivo llamado comentarios.md en esta carpeta.';
+}
 function pImagen(){
   return 'Crea una IMAGEN (una foto fija, no un video). Vertical 9:16, foto de celular sin retocar.\n\nMantén EXACTAMENTE a la misma persona de la foto adjunta: la misma cara, el mismo pelo y la misma ropa ('+v('persona','cómo se viste')+').\n\n'+
   'Lugar y luz: '+v('lugar','lugar y luz')+'\nPlano: <i>[el de esta toma: primer plano, plano medio o detalle]</i>\nQué hace: <i>[lo que pasa en esta toma, sale del prompt anterior]</i>\n'+
@@ -207,27 +218,30 @@ function campo(k,lab,ph,area,nota){
 
 /* ---------- pasos ---------- */
 var P=[
- {t:'Tu producto',h:function(){return '<div class="cuenta">Paso 1 de 7</div><h2>Cuéntame qué <em>vendes</em></h2><p class="paso-txt">Con esto te armo los prompts. Lo que escribas aquí se queda en tu navegador.</p><form onsubmit="return false" style="display:grid;gap:14px">'+
+ {t:'Tu producto',h:function(){return '<div class="cuenta">Paso 1 de 8</div><h2>Cuéntame qué <em>vendes</em></h2><p class="paso-txt">Con esto te armo los prompts. Lo que escribas aquí se queda en tu navegador.</p><form onsubmit="return false" style="display:grid;gap:14px">'+
    campo('producto','¿Qué vendes?','Ej.: fibra en polvo para la digestión')+
    campo('empaque','¿Cómo se ve?','Ej.: bolsa durazno con letras azules',false,'empaque, color, cómo se usa')+
    campo('cliente','¿A quién le vendes y qué problema le resuelves?','Ej.: mujeres de 35 a 50 que se sienten infladas en la tarde',true)+'</form>'}},
- {t:'Quién sale',h:function(){return '<div class="cuenta">Paso 2 de 7</div><h2>¿Quién sale en <em>tu video</em>?</h2><p class="paso-txt">Puedes ser tú o un avatar. Necesitas una foto de esa persona para adjuntarla en Gemini.</p><form onsubmit="return false" style="display:grid;gap:14px">'+
+ {t:'Quién sale',h:function(){return '<div class="cuenta">Paso 2 de 8</div><h2>¿Quién sale en <em>tu video</em>?</h2><p class="paso-txt">Puedes ser tú o un avatar. Necesitas una foto de esa persona para adjuntarla en Gemini.</p><form onsubmit="return false" style="display:grid;gap:14px">'+
    campo('persona','La persona','Ej.: mujer de 40 años, ejecutiva, blazer camel y blusa blanca')+
    campo('lugar','Dónde está y con qué luz','Ej.: su oficina en Medellín, luz de tarde por la ventana')+'</form>'}},
- {t:'Tu guion',h:function(){return '<div class="cuenta">Paso 3 de 7</div><h2>Pega tu <em>guion</em></h2><p class="paso-txt">Si todavía no lo tienes, déjalo vacío. El prompt le pide a la IA que te lo escriba con las palabras de tu cliente.</p><form onsubmit="return false">'+
+ {t:'Los comentarios',h:function(){return '<div class="cuenta">Paso 3 de 8 · Regalo 1</div><h2>Tu guion sale de <em>los comentarios</em></h2><p class="paso-txt">No inventes el guion. Cópialo de lo que la gente ya escribe. Este prompt pone a la IA a leer comentarios de TikTok, Instagram y YouTube y a escribir tu guion con esas palabras.</p>'+
+   caja('comentarios',pComentarios(),'Ya va con tus datos. Funciona con Claude Code y su extensión de Chrome, o con una IA que pueda manejar tu navegador.')+
+   '<p class="tip"><b>Ojo:</b> crea una cuenta aparte para esto. Si una red frena la cuenta por leer mucho, no pierdes la tuya.</p>'}},
+ {t:'Tu guion',h:function(){return '<div class="cuenta">Paso 4 de 8</div><h2>Pega tu <em>guion</em></h2><p class="paso-txt">Pega el que más te guste de los 3 que te dio el paso anterior. Si todavía no lo tienes, déjalo vacío y el prompt de la historieta le pide a la IA que lo escriba.</p><form onsubmit="return false">'+
    campo('guion','Tu guion','Pega aquí lo que dice tu anuncio',true,'opcional')+'</form>'}},
- {t:'La historieta',h:function(){return '<div class="cuenta">Paso 4 de 7 · Regalo 1</div><h2>Tu prompt de la <em>historieta</em></h2><p class="paso-txt">Antes de hacer un video, haz la historieta. Una imagen por toma, todas juntas, para que veas la historia completa antes de gastar un solo crédito.</p>'+
+ {t:'La historieta',h:function(){return '<div class="cuenta">Paso 5 de 8 · Regalo 2</div><h2>Tu prompt de la <em>historieta</em></h2><p class="paso-txt">Antes de hacer un video, haz la historieta. Una imagen por toma, todas juntas, para que veas la historia completa antes de gastar un solo crédito.</p>'+
    '<p class="sub-t">Primero: pégale esto a Claude o a ChatGPT</p>'+caja('historieta-tomas',pHistorieta(),'Ya va con tus datos. Lo que sigue en amarillo, cámbialo tú.')+
    '<p class="sub-t">Después: en Gemini, una imagen por toma, con la foto de la persona y la del producto adjuntas</p>'+caja('historieta-imagen',pImagen(),'Si una imagen sale mal, se repite solo esa.')+
    '<p class="tip"><b>Ojo:</b> escribe «una foto fija, no un video». Si no lo pones, Gemini a veces te devuelve un video.</p>'}},
- {t:'Las tomas',h:function(){return '<div class="cuenta">Paso 5 de 7 · Regalo 2</div><h2>Tu prompt para <em>animar cada toma</em></h2><p class="paso-txt">Con la historieta lista, cada imagen se vuelve una toma en movimiento. Este es el prompt que usé con cada una.</p>'+
+ {t:'Las tomas',h:function(){return '<div class="cuenta">Paso 6 de 8 · Regalo 3</div><h2>Tu prompt para <em>animar cada toma</em></h2><p class="paso-txt">Con la historieta lista, cada imagen se vuelve una toma en movimiento. Este es el prompt que usé con cada una.</p>'+
    '<p class="sub-t">Para una toma normal (la imagen de la historieta va como imagen inicial)</p>'+caja('toma-normal',pToma(),'Una acción por toma. Si le pides tres cosas, hace las tres mal.')+
    '<p class="sub-t">Para una toma que se transforma (imagen inicial y final, como los rayos X de rojo a azul)</p>'+caja('toma-transforma',pTransforma(),'Sirve en las herramientas que aceptan imagen inicial y final.')}},
- {t:'Los cuadros',h:function(){return '<div class="cuenta">Paso 6 de 7 · Regalos 3 y 4</div><h2>El truco de <em>los cuadros</em></h2><p class="paso-txt">¿Te ha pasado que le pides un cambio a Claude y no lo hace?</p><p class="paso-txt">Le pasa porque Claude no ve el video como tú. Ve un archivo. Por eso la solución fue pasar el video a fotogramas: cada segundo se vuelve 24 imágenes quietas. Así Claude ve el cuadro exacto donde está el error y sabe qué corregir. Desde ese día los cambios dejaron de perderse.</p>'+
+ {t:'Los cuadros',h:function(){return '<div class="cuenta">Paso 7 de 8 · Regalos 4 y 5</div><h2>El truco de <em>los cuadros</em></h2><p class="paso-txt">¿Te ha pasado que le pides un cambio a Claude y no lo hace?</p><p class="paso-txt">Le pasa porque Claude no ve el video como tú. Ve un archivo. Por eso la solución fue pasar el video a fotogramas: cada segundo se vuelve 24 imágenes quietas. Así Claude ve el cuadro exacto donde está el error y sabe qué corregir. Desde ese día los cambios dejaron de perderse.</p>'+
    '<figure class="foto"><img src="img/fotogramas.jpg" alt="Un segundo del video 3 partido en 24 cuadros, del rojo al azul"><figcaption>Un segundo del video 3 en 24 cuadros. Producto ficticio · Demostración Digitalex.</figcaption></figure>'+
    '<p class="sub-t">Y la edición básica</p><p class="paso-txt">Esta es la edición básica, la que viste que deja todos los videos iguales. Es gratis y es de Kapwing. Sirve para empezar.</p>'+
    '<a class="btn sec" data-kapwing href="https://www.kapwing.com/resources/how-to-edit-videos-with-claude-code-free-ai-video-editing-skill/" target="_blank" rel="noopener">Ir a la skill de Kapwing ↗</a>'}},
- {t:'Lo que falta',fin:true,h:function(){return '<div class="final"><div class="cuenta">Paso 7 de 7</div><p class="golpe">No fue el prompt.<span>Fue la edición.</span></p><p>Ahora ya sabes por qué el video de la clase no se veía igual a los demás.</p><p>Esa parte la hacemos nosotros. Tú grabas y nosotros editamos. O, si no quieres grabar, nos das la idea y te hacemos el video completo.</p><a class="btn" href="#ofertas" data-ir-ofertas>Quiero mi video editado ↓</a></div>'}}
+ {t:'Lo que falta',fin:true,h:function(){return '<div class="final"><div class="cuenta">Paso 8 de 8</div><p class="golpe">No fue el prompt.<span>Fue la edición.</span></p><p>Ahora ya sabes por qué el video de la clase no se veía igual a los demás.</p><p>Esa parte la hacemos nosotros. Tú grabas y nosotros editamos. O, si no quieres grabar, nos das la idea y te hacemos el video completo.</p><a class="btn" href="#ofertas" data-ir-ofertas>Quiero mi video editado ↓</a></div>'}}
 ];
 var i=0;try{i=Math.min(P.length-1,Math.max(0,parseInt(localStorage.getItem('digitalex-paso')||'0',10)||0))}catch(_){}
 
@@ -235,7 +249,7 @@ function pintar(){
   var et=document.getElementById('etapas');et.innerHTML='';
   P.forEach(function(p,n){var d=document.createElement('div');d.className=n<i?'hecha':(n===i?'actual':'');et.appendChild(d)});
   document.getElementById('nomEtapa').textContent='Paso '+(i+1)+' de '+P.length+' · '+P[i].t;
-  var nav='<div class="nav">'+(i>0?'<button class="btn sec" type="button" data-atras>← Atrás</button>':'')+(P[i].fin?'':'<button class="btn" type="button" data-sig>'+(i===2?'Armar mis prompts →':'Siguiente →')+'</button>')+'</div>';
+  var nav='<div class="nav">'+(i>0?'<button class="btn sec" type="button" data-atras>← Atrás</button>':'')+(P[i].fin?'':'<button class="btn" type="button" data-sig>'+(i===3?'Armar mis prompts →':'Siguiente →')+'</button>')+'</div>';
   document.getElementById('paso').innerHTML=P[i].h()+nav;
   try{localStorage.setItem('digitalex-paso',String(i))}catch(_){}
 }
