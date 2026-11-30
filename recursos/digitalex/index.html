@@ -58,7 +58,10 @@ input:focus,textarea:focus{outline:2px solid var(--amarillo);border-color:transp
 .btn.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3)}
 .btn.sec:hover{border-color:var(--amarillo);color:var(--amarillo)}
 /* paso a paso */
-#app{display:none;padding-bottom:56px}
+#app{display:none;padding-bottom:24px}
+.regalo{padding:44px 0;border-top:1px solid #23232d}.regalo>p{font-size:18px;color:var(--suave);margin:0 0 14px;max-width:680px}
+.num{display:flex;align-items:center;gap:12px;margin-bottom:14px}.num b{width:42px;height:42px;border-radius:50%;background:var(--amarillo);color:var(--negro);display:grid;place-items:center;font-size:19px;font-weight:800}.num span{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
+.puente{padding:56px 0 16px;border-top:1px solid #23232d;text-align:center}.puente .golpe{margin-bottom:14px}.puente p:not(.golpe){color:var(--suave);font-size:18px;max-width:560px;margin:0 auto 12px}
 body.abierto #app{display:block}
 .barra{position:sticky;top:0;z-index:20;background:rgba(15,15,20,.96);backdrop-filter:blur(6px);border-bottom:1px solid #23232d;margin:0 -16px 24px;padding:12px 16px}
 .etapas{display:flex;gap:6px}
@@ -111,7 +114,7 @@ footer a{color:rgba(255,255,255,.6)}
 <section class="card registro" id="registro" aria-labelledby="t-reg">
   <span class="chip">Clase Digitalex 2.0</span>
   <h2 id="t-reg">Tus prompts de la clase, <em>aquí</em></h2>
-  <p class="sub">Déjame tus datos y te armo los prompts con tu producto, paso a paso. Gratis.</p>
+  <p class="sub">Déjame tus datos y te abro los prompts de la clase. Gratis.</p>
   <form id="f" data-clarity-mask="true" novalidate>
     <input name="nombre" type="text" placeholder="Tu nombre" required autocomplete="name" maxlength="80">
     <input name="whatsapp" type="tel" placeholder="Tu WhatsApp" required autocomplete="tel" maxlength="20" pattern="[0-9+ ()-]{7,20}">
@@ -131,30 +134,99 @@ footer a{color:rgba(255,255,255,.6)}
 
 
 
-<section id="app" aria-live="polite">
-  <div class="barra"><div class="etapas" id="etapas"></div><div class="nomEtapa" id="nomEtapa"></div></div>
-  <div class="card" id="paso" data-clarity-mask="true"></div>
+<section id="app">
+
+<section class="regalo">
+  <div class="num"><b>1</b><span>Regalo</span></div>
+  <h2>Tu guion sale de <em>los comentarios</em></h2>
+  <p>No inventes el guion. Cópialo de lo que la gente ya escribe. Este prompt pone a la IA a leer comentarios de TikTok, Instagram y YouTube y a escribir tu guion con esas palabras.</p>
+  <p class="sub-t">En Claude Code con su extensión de Chrome. Adjunta la foto de tu producto</p>
+  <div class="prompt" data-medir="comentarios"><pre>Te adjunto la foto de mi producto. Quiero escribir el guion de un anuncio con las palabras reales de mis clientes, no con palabras inventadas.
+
+1. Mira la foto y dime en una frase qué problema le resuelve mi producto a quien lo compra.
+2. Abre el navegador con mi cuenta secundaria de TikTok, Instagram y YouTube. No uses mi cuenta personal ni la de mi negocio.
+3. Busca videos sobre ese problema, con las palabras que usaría la gente y no con palabras técnicas.
+4. Abre los 10 videos con más comentarios de cada red y lee los comentarios. Ve despacio, como una persona: no des like, no comentes y no sigas a nadie.
+5. Copia textual 30 comentarios donde alguien cuente su problema, lo que ya probó y no le funcionó, o lo que quiere lograr. Con cada uno guarda la red y el link del video. No cambies ni una palabra.
+6. Con esas palabras escríbeme 3 guiones de 30 segundos para un anuncio de mi producto. Cada frase del guion tiene que salir de un comentario real: márcame al lado de cuál.
+
+Guarda todo en un archivo llamado comentarios.md en esta carpeta.</pre>
+    <div class="pie"><small>Solo copias, adjuntas la foto y pegas.</small><button type="button" data-copiar>Copiar prompt</button></div></div>
+  <p class="tip"><b>Ojo:</b> crea una cuenta aparte para esto. Si una red frena la cuenta por leer mucho, no pierdes la tuya.</p>
+</section>
+
+<section class="regalo">
+  <div class="num"><b>2</b><span>Regalo</span></div>
+  <h2>El prompt de la <em>historieta</em></h2>
+  <p>Antes de hacer un video, haz la historieta. Una imagen por toma, todas juntas, para que veas la historia completa antes de gastar un solo crédito.</p>
+  <p class="sub-t">En Claude o ChatGPT. Adjunta la foto de tu producto y la de la persona que sale</p>
+  <div class="prompt" data-medir="historieta"><pre>Te adjunto la foto de mi producto y la foto de la persona que sale en mi anuncio. Abajo te pego el guion.
+
+Pártelo en tomas: una por cada frase, de 3 a 5 segundos. Para cada toma dime qué se ve, dónde está la cámara (plano general, medio, primer plano o detalle) y qué hace la persona.
+
+Después escríbeme, para cada toma, un prompt de imagen para Gemini que empiece así: «Crea una IMAGEN (una foto fija, no un video). Vertical 9:16, foto de celular sin retocar. Mantén EXACTAMENTE a la misma persona y el mismo producto de las fotos adjuntas». La persona, la ropa y el lugar tienen que ser los mismos en todas las tomas. Manos naturales con cinco dedos. Sin texto, sin letreros, sin logos.
+
+Mi guion: <i>[pega aquí el guion]</i></pre>
+    <div class="pie"><small>Cada prompt que te devuelva lo pegas en Gemini con las dos fotos adjuntas.</small><button type="button" data-copiar>Copiar prompt</button></div></div>
+  <p class="tip"><b>Ojo:</b> escribe «una foto fija, no un video». Si no lo pones, Gemini a veces te devuelve un video.</p>
+</section>
+
+<section class="regalo">
+  <div class="num"><b>3</b><span>Regalo</span></div>
+  <h2>El prompt para <em>animar cada toma</em></h2>
+  <p>Con la historieta lista, cada imagen se vuelve una toma en movimiento. Este es el prompt que usé con cada una.</p>
+  <p class="sub-t">Para una toma normal (la imagen de la historieta va como imagen inicial)</p>
+  <div class="prompt" data-medir="toma-normal"><pre>Video realista de celular, vertical 9:16, 5 segundos. Mantén la persona, la cara, la ropa, el producto y el lugar exactamente como en la imagen inicial. Sin texto, sin subtítulos, sin música.
+
+Qué pasa: <i>[una sola acción, lenta y natural. Ej.: toma el producto y lo mira con calma]</i>
+Cámara: <i>[quieta / se acerca despacio]</i>
+
+Manos naturales con cinco dedos.</pre>
+    <div class="pie"><small>Una acción por toma. Si le pides tres cosas, hace las tres mal.</small><button type="button" data-copiar>Copiar prompt</button></div></div>
+  <p class="sub-t">Para una toma que se transforma (imagen inicial y final, como los rayos X de rojo a azul)</p>
+  <div class="prompt" data-medir="toma-transforma"><pre>Video realista, vertical 9:16, 5 segundos. Sin texto, sin subtítulos, sin música.
+
+La imagen se transforma de forma suave y continua desde la imagen inicial hasta la imagen final: <i>[qué cambia. Ej.: el antes se vuelve el después]</i>
+
+Mismo encuadre, sin cortes de cámara. Lo demás se queda quieto.</pre>
+    <div class="pie"><small>Sirve en las herramientas que aceptan imagen inicial y final.</small><button type="button" data-copiar>Copiar prompt</button></div></div>
+</section>
+
+<section class="regalo">
+  <div class="num"><b>4</b><span>Regalo</span></div>
+  <h2>El truco de <em>los cuadros</em></h2>
+  <p>¿Te ha pasado que le pides un cambio a Claude y no lo hace?</p>
+  <p>Le pasa porque Claude no ve el video como tú. Ve un archivo. Por eso la solución fue pasar el video a fotogramas: cada segundo se vuelve 24 imágenes quietas. Así Claude ve el cuadro exacto donde está el error y sabe qué corregir. Desde ese día los cambios dejaron de perderse.</p>
+  <figure class="foto"><img src="img/fotogramas.jpg" alt="Un segundo del video 3 partido en 24 cuadros, del rojo al azul" loading="lazy"><figcaption>Un segundo del video 3 en 24 cuadros. Producto ficticio · Demostración Digitalex.</figcaption></figure>
+</section>
+
+<section class="regalo">
+  <div class="num"><b>5</b><span>Regalo</span></div>
+  <h2>La edición <em>básica</em></h2>
+  <p>Esta es la edición básica, la que viste que deja todos los videos iguales. Es gratis y es de Kapwing. Sirve para empezar.</p>
+  <a class="btn sec" data-kapwing href="https://www.kapwing.com/resources/how-to-edit-videos-with-claude-code-free-ai-video-editing-skill/" target="_blank" rel="noopener">Ir a la skill de Kapwing ↗</a>
+</section>
+
+<section class="puente">
+  <p class="golpe">No fue el prompt.<span>Fue la edición.</span></p>
+  <p>Ahora ya sabes por qué el video de la clase no se veía igual a los demás.</p>
+  <p>Esa parte la hacemos nosotros. Tú grabas y nosotros editamos. O, si no quieres grabar, nos das la idea y te hacemos el video completo.</p>
+</section>
+
 </section>
 </div>
 
 <div id="ofertas" data-orden="pato"></div>
 
-
-
-<footer>Joako Estratega · <a href="/politica-digitalex/">Política de datos</a>. Esta página mide visitas y clics para saber qué recursos sirven. Lo que escribes sobre tu producto y tu guion se queda en tu navegador.</footer>
+<footer>Joako Estratega · <a href="/politica-digitalex/">Política de datos</a>. Esta página mide visitas y clics para saber qué recursos sirven.</footer>
 
 <script>
 (function(){
 'use strict';
 var API='https://script.google.com/macros/s/AKfycbxc4Gjiidf8EM6OZBXWmQPJqQkKMoWToTtS0y0brxLHPubeaX-pyqoyW4962kSErmzy/exec';
 var EVENTO=(new URLSearchParams(location.search).get('e')||'directo').replace(/[^a-z0-9-]/gi,'').slice(0,40);
-var D={};
-try{D=JSON.parse(localStorage.getItem('digitalex-datos')||'{}')||{}}catch(_){D={}}
-function guardar(){try{localStorage.setItem('digitalex-datos',JSON.stringify(D))}catch(_){}}
-function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function v(k,ph){var t=(D[k]||'').trim();return t?esc(t):'<i>['+ph+']</i>'}
 
-/* ---------- envío con reintento: si no confirma, queda pendiente y se reenvía en la próxima visita ---------- */
+/* envío con reintento: si no confirma, queda pendiente y se reenvía en la próxima visita */
 function pendiente(d){try{d?localStorage.setItem('digitalex-pendiente',JSON.stringify(d)):localStorage.removeItem('digitalex-pendiente')}catch(_){}}
 function enviar(d,intento){
   intento=intento||0;pendiente(d);
@@ -165,101 +237,19 @@ function enviar(d,intento){
 }
 try{var pend=JSON.parse(localStorage.getItem('digitalex-pendiente')||'null');if(pend)enviar(pend)}catch(_){}
 
-/* ---------- registro ---------- */
-function abrir(){document.body.classList.add('abierto');pintar()}
+function abrir(){document.body.classList.add('abierto')}
 var reg=false;try{reg=!!localStorage.getItem('digitalex-registro')}catch(_){}
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;if(!f.checkValidity())return f.reportValidity();
-  var d={producto:'Digitalex',estado:'Registro',aviso:'digitalex-2026-11-v1',evento:EVENTO,origen:location.origin+location.pathname,
-    nombre:f.nombre.value.trim(),whatsapp:f.whatsapp.value.trim(),correo:f.correo.value.trim(),negocio:f.negocio.value.trim(),autorizacion:'si'};
-  enviar(d);
+  enviar({producto:'Digitalex',estado:'Registro',aviso:'digitalex-2026-11-v1',evento:EVENTO,origen:location.origin+location.pathname,
+    nombre:f.nombre.value.trim(),whatsapp:f.whatsapp.value.trim(),correo:f.correo.value.trim(),negocio:f.negocio.value.trim(),autorizacion:'si'});
   try{localStorage.setItem('digitalex-registro','1')}catch(_){}
   if(window.medir){window.medir('registro',{evento:EVENTO});try{fbq('track','Lead',{content_name:'digitalex'});gtag('event','generate_lead',{regalo:'digitalex'})}catch(_){}}
-  abrir();document.getElementById('app').scrollIntoView({behavior:'smooth'});
+  abrir();document.querySelector('.hilo').scrollIntoView({behavior:'smooth'});
 });
 
-/* ---------- prompts ---------- */
-function pHistorieta(){
-  var g=(D.guion||'').trim();
-  var inicio=g?'Te paso el guion de mi anuncio. Pártelo en tomas: una toma por cada frase o momento, de 3 a 5 segundos cada una.'
-    :'Todavía no tengo guion. Primero escríbeme uno de 30 segundos para un anuncio, con las palabras que usa mi cliente cuando cuenta su problema. Después pártelo en tomas: una toma por cada frase o momento, de 3 a 5 segundos cada una.';
-  return inicio+'\n\nPara cada toma dime:\n1. Qué se ve.\n2. Dónde está la cámara: plano general, plano medio, primer plano o detalle.\n3. Qué hace la persona y qué cara tiene.\n4. Si sale el producto o no.\n\nDespués escríbeme, para cada toma, un prompt de imagen para Gemini que empiece así: «Crea una IMAGEN (una foto fija, no un video). Vertical 9:16, foto de celular sin retocar. Mantén EXACTAMENTE a la misma persona de la foto adjunta». La persona, la ropa y el lugar tienen que ser los mismos en todas las tomas.\n\n'+
-  'Mi producto: '+v('producto','qué vendes')+'\nCómo se ve: '+v('empaque','color del empaque, forma, cómo se usa')+'\nA quién le vendo y qué problema le resuelvo: '+v('cliente','a quién y qué le resuelves')+
-  '\nLa persona que sale: '+v('persona','edad, cómo se viste')+'\nDónde está: '+v('lugar','lugar y luz')+(g?'\n\nMi guion:\n'+esc(g):'');
-}
-function pComentarios(){
-  return 'Quiero escribir el guion de un anuncio con las palabras reales de mis clientes, no con palabras inventadas.\n\n'+
-  'Mi producto: '+v('producto','qué vendes')+'\nA quién le vendo y qué problema le resuelvo: '+v('cliente','a quién y qué le resuelves')+'\n\n'+
-  '1. Abre el navegador con mi cuenta secundaria de TikTok, Instagram y YouTube. No uses mi cuenta personal ni la de mi negocio.\n'+
-  '2. Busca en las tres redes videos sobre ese problema, con las palabras que usaría la gente y no con palabras técnicas.\n'+
-  '3. Abre los 10 videos con más comentarios de cada red y lee los comentarios. Ve despacio, como una persona: no des like, no comentes y no sigas a nadie.\n'+
-  '4. Copia textual 30 comentarios donde alguien cuente su problema, lo que ya probó y no le funcionó, o lo que quiere lograr. Con cada uno guarda la red y el link del video. No cambies ni una palabra.\n'+
-  '5. Agrúpalos en: cómo describe el dolor, qué ya probó, qué miedo tiene y qué quiere lograr.\n'+
-  '6. Con esas palabras escríbeme 3 guiones de 30 segundos para un anuncio de '+v('producto','tu producto')+'. Cada frase del guion tiene que salir de un comentario real: márcame al lado de cuál.\n\n'+
-  'Guarda todo en un archivo llamado comentarios.md en esta carpeta.';
-}
-function pImagen(){
-  return 'Crea una IMAGEN (una foto fija, no un video). Vertical 9:16, foto de celular sin retocar.\n\nMantén EXACTAMENTE a la misma persona de la foto adjunta: la misma cara, el mismo pelo y la misma ropa ('+v('persona','cómo se viste')+').\n\n'+
-  'Lugar y luz: '+v('lugar','lugar y luz')+'\nPlano: <i>[el de esta toma: primer plano, plano medio o detalle]</i>\nQué hace: <i>[lo que pasa en esta toma, sale del prompt anterior]</i>\n'+
-  'Producto: si sale, es exactamente '+v('producto','tu producto')+' de la segunda foto adjunta ('+v('empaque','cómo se ve')+'), mismos colores y misma etiqueta.\n\nManos naturales, cinco dedos en cada mano. Sin texto, sin letreros, sin logos.';
-}
-function pToma(){
-  return 'Video realista de celular, vertical 9:16, 5 segundos. Mantén la persona, la cara, la ropa y el lugar exactamente como en la imagen inicial. Sin texto, sin subtítulos, sin música.\n\n'+
-  'Qué pasa: <i>[una sola acción, lenta y natural. Ej.: '+(D.producto?'abre '+esc(D.producto.trim())+' y lo mira con calma':'revuelve el vaso con la cuchara en círculos lentos')+']</i>\nCámara: <i>[quieta / se acerca despacio]</i>\n\nManos naturales con cinco dedos.';
-}
-function pTransforma(){
-  return 'Video realista, vertical 9:16, 5 segundos. Sin texto, sin subtítulos, sin música.\n\nLa imagen se transforma de forma suave y continua desde la imagen inicial hasta la imagen final: <i>[qué cambia. Ej.: el antes se vuelve el después, la luz roja se apaga y se vuelve azul]</i>\n\nMismo encuadre, sin cortes de cámara. Lo demás se queda quieto.';
-}
-function caja(id,txt,nota){return '<div class="prompt" data-medir="'+id+'"><pre>'+txt+'</pre><div class="pie"><small>'+nota+'</small><button type="button" data-copiar>Copiar prompt</button></div></div>'}
-function campo(k,lab,ph,area,nota){
-  var val=esc(D[k]||'');
-  return '<label class="campo">'+lab+(nota?' <small>'+nota+'</small>':'')+(area?'<textarea data-k="'+k+'" placeholder="'+ph+'" maxlength="3000">'+val+'</textarea>':'<input type="text" data-k="'+k+'" placeholder="'+ph+'" maxlength="200" value="'+val+'">')+'</label>';
-}
-
-/* ---------- pasos ---------- */
-var P=[
- {t:'Tu producto',h:function(){return '<div class="cuenta">Paso 1 de 8</div><h2>Cuéntame qué <em>vendes</em></h2><p class="paso-txt">Con esto te armo los prompts. Lo que escribas aquí se queda en tu navegador.</p><form onsubmit="return false" style="display:grid;gap:14px">'+
-   campo('producto','¿Qué vendes?','Ej.: fibra en polvo para la digestión')+
-   campo('empaque','¿Cómo se ve?','Ej.: bolsa durazno con letras azules',false,'empaque, color, cómo se usa')+
-   campo('cliente','¿A quién le vendes y qué problema le resuelves?','Ej.: mujeres de 35 a 50 que se sienten infladas en la tarde',true)+'</form>'}},
- {t:'Quién sale',h:function(){return '<div class="cuenta">Paso 2 de 8</div><h2>¿Quién sale en <em>tu video</em>?</h2><p class="paso-txt">Puedes ser tú o un avatar. Necesitas una foto de esa persona para adjuntarla en Gemini.</p><form onsubmit="return false" style="display:grid;gap:14px">'+
-   campo('persona','La persona','Ej.: mujer de 40 años, ejecutiva, blazer camel y blusa blanca')+
-   campo('lugar','Dónde está y con qué luz','Ej.: su oficina en Medellín, luz de tarde por la ventana')+'</form>'}},
- {t:'Los comentarios',h:function(){return '<div class="cuenta">Paso 3 de 8 · Regalo 1</div><h2>Tu guion sale de <em>los comentarios</em></h2><p class="paso-txt">No inventes el guion. Cópialo de lo que la gente ya escribe. Este prompt pone a la IA a leer comentarios de TikTok, Instagram y YouTube y a escribir tu guion con esas palabras.</p>'+
-   caja('comentarios',pComentarios(),'Ya va con tus datos. Funciona con Claude Code y su extensión de Chrome, o con una IA que pueda manejar tu navegador.')+
-   '<p class="tip"><b>Ojo:</b> crea una cuenta aparte para esto. Si una red frena la cuenta por leer mucho, no pierdes la tuya.</p>'}},
- {t:'Tu guion',h:function(){return '<div class="cuenta">Paso 4 de 8</div><h2>Pega tu <em>guion</em></h2><p class="paso-txt">Pega el que más te guste de los 3 que te dio el paso anterior. Si todavía no lo tienes, déjalo vacío y el prompt de la historieta le pide a la IA que lo escriba.</p><form onsubmit="return false">'+
-   campo('guion','Tu guion','Pega aquí lo que dice tu anuncio',true,'opcional')+'</form>'}},
- {t:'La historieta',h:function(){return '<div class="cuenta">Paso 5 de 8 · Regalo 2</div><h2>Tu prompt de la <em>historieta</em></h2><p class="paso-txt">Antes de hacer un video, haz la historieta. Una imagen por toma, todas juntas, para que veas la historia completa antes de gastar un solo crédito.</p>'+
-   '<p class="sub-t">Primero: pégale esto a Claude o a ChatGPT</p>'+caja('historieta-tomas',pHistorieta(),'Ya va con tus datos. Lo que sigue en amarillo, cámbialo tú.')+
-   '<p class="sub-t">Después: en Gemini, una imagen por toma, con la foto de la persona y la del producto adjuntas</p>'+caja('historieta-imagen',pImagen(),'Si una imagen sale mal, se repite solo esa.')+
-   '<p class="tip"><b>Ojo:</b> escribe «una foto fija, no un video». Si no lo pones, Gemini a veces te devuelve un video.</p>'}},
- {t:'Las tomas',h:function(){return '<div class="cuenta">Paso 6 de 8 · Regalo 3</div><h2>Tu prompt para <em>animar cada toma</em></h2><p class="paso-txt">Con la historieta lista, cada imagen se vuelve una toma en movimiento. Este es el prompt que usé con cada una.</p>'+
-   '<p class="sub-t">Para una toma normal (la imagen de la historieta va como imagen inicial)</p>'+caja('toma-normal',pToma(),'Una acción por toma. Si le pides tres cosas, hace las tres mal.')+
-   '<p class="sub-t">Para una toma que se transforma (imagen inicial y final, como los rayos X de rojo a azul)</p>'+caja('toma-transforma',pTransforma(),'Sirve en las herramientas que aceptan imagen inicial y final.')}},
- {t:'Los cuadros',h:function(){return '<div class="cuenta">Paso 7 de 8 · Regalos 4 y 5</div><h2>El truco de <em>los cuadros</em></h2><p class="paso-txt">¿Te ha pasado que le pides un cambio a Claude y no lo hace?</p><p class="paso-txt">Le pasa porque Claude no ve el video como tú. Ve un archivo. Por eso la solución fue pasar el video a fotogramas: cada segundo se vuelve 24 imágenes quietas. Así Claude ve el cuadro exacto donde está el error y sabe qué corregir. Desde ese día los cambios dejaron de perderse.</p>'+
-   '<figure class="foto"><img src="img/fotogramas.jpg" alt="Un segundo del video 3 partido en 24 cuadros, del rojo al azul"><figcaption>Un segundo del video 3 en 24 cuadros. Producto ficticio · Demostración Digitalex.</figcaption></figure>'+
-   '<p class="sub-t">Y la edición básica</p><p class="paso-txt">Esta es la edición básica, la que viste que deja todos los videos iguales. Es gratis y es de Kapwing. Sirve para empezar.</p>'+
-   '<a class="btn sec" data-kapwing href="https://www.kapwing.com/resources/how-to-edit-videos-with-claude-code-free-ai-video-editing-skill/" target="_blank" rel="noopener">Ir a la skill de Kapwing ↗</a>'}},
- {t:'Lo que falta',fin:true,h:function(){return '<div class="final"><div class="cuenta">Paso 8 de 8</div><p class="golpe">No fue el prompt.<span>Fue la edición.</span></p><p>Ahora ya sabes por qué el video de la clase no se veía igual a los demás.</p><p>Esa parte la hacemos nosotros. Tú grabas y nosotros editamos. O, si no quieres grabar, nos das la idea y te hacemos el video completo.</p><a class="btn" href="#ofertas" data-ir-ofertas>Quiero mi video editado ↓</a></div>'}}
-];
-var i=0;try{i=Math.min(P.length-1,Math.max(0,parseInt(localStorage.getItem('digitalex-paso')||'0',10)||0))}catch(_){}
-
-function pintar(){
-  var et=document.getElementById('etapas');et.innerHTML='';
-  P.forEach(function(p,n){var d=document.createElement('div');d.className=n<i?'hecha':(n===i?'actual':'');et.appendChild(d)});
-  document.getElementById('nomEtapa').textContent='Paso '+(i+1)+' de '+P.length+' · '+P[i].t;
-  var nav='<div class="nav">'+(i>0?'<button class="btn sec" type="button" data-atras>← Atrás</button>':'')+(P[i].fin?'':'<button class="btn" type="button" data-sig>'+(i===3?'Armar mis prompts →':'Siguiente →')+'</button>')+'</div>';
-  document.getElementById('paso').innerHTML=P[i].h()+nav;
-  try{localStorage.setItem('digitalex-paso',String(i))}catch(_){}
-}
-function ir(n){i=Math.max(0,Math.min(P.length-1,n));pintar();if(window.medir)window.medir('paso',{n:i+1,de:P.length});document.getElementById('app').scrollIntoView({behavior:'smooth'})}
-
-document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){D[k]=e.target.value;guardar()}});
 document.addEventListener('click',function(e){
   var t=e.target;
-  if(t.closest('[data-sig]'))return ir(i+1);
-  if(t.closest('[data-atras]'))return ir(i-1);
   if(t.closest('[data-kapwing]')&&window.medir)window.medir('clic_kapwing');
   var b=t.closest('[data-copiar]');
   if(b){var txt=b.closest('.prompt').querySelector('pre').innerText;
