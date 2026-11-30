@@ -251,13 +251,6 @@ body.abierto #puerta{display:none}
         <a href="https://instagram.com/soypatoeditor" target="_blank" rel="noopener">@soypatoeditor</a>
       </div>
     </section>
-
-    <section class="card regalo" style="display:block">
-      <div class="kick">Si quieres ir más allá</div>
-      <h2>¿Quieres un diagnóstico de tu negocio y tu <em>embudo de ventas?</em></h2>
-      <p><b>USD 300.</b> Escríbeme por WhatsApp y lo agendamos.</p>
-      <a class="btn" href="https://wa.me/573124146643?text=Hola%20Joako%2C%20vengo%20de%20tus%20herramientas%20y%20quiero%20el%20diagn%C3%B3stico%20de%20mi%20negocio%20y%20mi%20embudo%20de%20ventas." target="_blank" rel="noopener" data-ev="diagnostico">Quiero mi diagnóstico</a>
-    </section>
   </div>
   <p class="sub" style="font-size:13px;text-align:center">Esta página mide visitas y clics para mejorar. <a href="/politica-herramientas/" style="color:var(--sun)">Política de datos</a></p>
 </div>
@@ -276,5 +269,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.cli
 document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>window.medir&&window.medir('clic-'+a.dataset.ev)));
 </script>
 <script src="/assets/medir.js" data-pagina="herramientas" defer></script>
+<div id="ofertas" data-orden="pato"></div>
+<script src="/assets/ofertas.js" defer></script>
 </body>
 </html>
