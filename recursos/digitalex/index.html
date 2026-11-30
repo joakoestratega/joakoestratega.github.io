@@ -58,6 +58,7 @@ input:focus,textarea:focus{outline:2px solid var(--amarillo);border-color:transp
 .btn.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3)}
 .btn.sec:hover{border-color:var(--amarillo);color:var(--amarillo)}
 /* paso a paso */
+.pres{padding:8px 0 36px}.pres-btn{display:flex;align-items:center;gap:18px;background:var(--amarillo);color:var(--negro);text-decoration:none;border-radius:20px;padding:22px 24px;box-shadow:0 10px 30px rgba(248,180,0,.25)}.pres-btn:hover{background:#ffc933}.pres-ico{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:var(--negro);color:var(--amarillo);display:grid;place-items:center;font-size:24px}.pres-btn b{display:block;font-size:clamp(20px,4.5vw,28px);line-height:1.15;font-weight:800}.pres-btn small{display:block;font-size:15px;font-weight:600;margin-top:4px;opacity:.8}
 #app{display:none;padding-bottom:24px}
 .regalo{padding:44px 0;border-top:1px solid #23232d}.regalo>p{font-size:18px;color:var(--suave);margin:0 0 14px;max-width:680px}
 .num{display:flex;align-items:center;gap:12px;margin-bottom:14px}.num b{width:42px;height:42px;border-radius:50%;background:var(--amarillo);color:var(--negro);display:grid;place-items:center;font-size:19px;font-weight:800}.num span{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
@@ -135,6 +136,13 @@ footer a{color:rgba(255,255,255,.6)}
 
 
 <section id="app">
+
+<section class="pres">
+  <a class="pres-btn" href="/recursos/digitalex/presentacion/" data-pres>
+    <span class="pres-ico">▶</span>
+    <span><b>Ver la presentación de la clase</b><small>Completa, con los videos. Se ve en línea, sin descargar nada.</small></span>
+  </a>
+</section>
 
 <section class="regalo">
   <div class="num"><b>1</b><span>Regalo</span></div>
@@ -251,6 +259,7 @@ document.getElementById('f').addEventListener('submit',function(e){
 document.addEventListener('click',function(e){
   var t=e.target;
   if(t.closest('[data-kapwing]')&&window.medir)window.medir('clic_kapwing');
+  if(t.closest('[data-pres]')&&window.medir)window.medir('clic_presentacion');
   var b=t.closest('[data-copiar]');
   if(b){var txt=b.closest('.prompt').querySelector('pre').innerText;
     var listo=function(){b.textContent='¡Copiado!';b.classList.add('ok2');setTimeout(function(){b.textContent='Copiar prompt';b.classList.remove('ok2')},1800)};
