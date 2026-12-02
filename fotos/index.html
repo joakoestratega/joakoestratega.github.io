@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotos de revista con tu celular | Joako Estratega</title>
+<meta name="description" content="Convierte la foto de celular de tu producto o tu plato en una foto de estudio, gratis, con la IA de Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0F0F14;--amarillo:#F8B400;--blanco:#fff;--gris:rgba(255,255,255,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--negro);color:var(--blanco);font-family:Montserrat,Arial,sans-serif;line-height:1.5}
+main{max-width:620px;margin:0 auto;padding:32px 16px 48px}
+.marca{color:var(--amarillo);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:34px;line-height:1.1;font-weight:800;margin:10px 0 12px}
+h1 b{color:var(--amarillo)}
+.sub{color:var(--gris);font-size:17px;margin-bottom:28px}
+.paso{background:#1A1A22;border-radius:18px;padding:20px;margin-bottom:16px}
+.n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--amarillo);color:var(--negro);font-weight:800;align-items:center;justify-content:center;margin-right:10px}
+.paso h2{display:flex;align-items:center;font-size:19px;font-weight:700;margin-bottom:10px}
+.paso p{color:var(--gris);font-size:15.5px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:17px;font:800 18px Montserrat,Arial,sans-serif;cursor:pointer;text-decoration:none;margin-top:14px}
+.amar{background:var(--amarillo);color:var(--negro)}
+.blan{background:var(--blanco);color:var(--negro)}
+pre{white-space:pre-wrap;background:#0B0B0F;border:1px solid #2A2A33;border-radius:12px;padding:14px;font:500 13.5px/1.5 Montserrat,Arial,sans-serif;color:#E8E8EE;max-height:210px;overflow:auto;margin-top:12px}
+.ok{color:var(--amarillo);font-weight:700;text-align:center;margin-top:8px;min-height:22px}
+.tip{border:1px solid var(--amarillo);border-radius:14px;padding:16px;font-size:15.5px;margin:20px 0}
+.tip b{color:var(--amarillo)}
+footer{color:var(--gris);font-size:13px;margin-top:32px;border-top:1px solid #2A2A33;padding-top:16px}
+footer a{color:var(--amarillo)}
+</style></head><body><main>
+<div class="marca">Digitalízate desde cero</div>
+<h1>Fotos de revista <b>con tu celular</b></h1>
+<p class="sub">Tu producto o tu plato, con luz de estudio y fondo de marca de lujo. Gratis, con la IA de Google.</p>
+
+<section class="paso"><h2><span class="n">1</span>Copia este texto</h2>
+<p>Es la orden que le dice a la IA cómo dejar tu foto.</p>
+<button class="btn amar" id="copiar">Copiar el texto</button><div class="ok" id="ok"></div>
+<pre id="prompt">Eres fotógrafo y director de arte de marcas de lujo. Te mando una foto de mi producto, mi plato o mi local, tomada con el celular. Devuélveme esa misma foto convertida en una foto de estudio profesional, lista para publicar.
+
+Reglas:
+1. El producto no se toca. Conserva la misma forma, el mismo color, el mismo tamaño, las mismas porciones, la misma etiqueta y el mismo logo. No le agregas ni le quitas nada. Si es comida, debe verse igual a lo que el cliente va a recibir en la mesa.
+2. Solo mejoras lo que lo rodea: luz suave de estudio, fondo limpio, sombras naturales y enfoque nítido.
+3. El estilo es de lujo silencioso, como una revista de diseño: mucho espacio vacío y un solo protagonista. Usa colores sobrios que combinen con el producto (piedra, lino, madera, tonos tierra, negro mate o blanco cálido). Como mucho pones uno o dos elementos de apoyo que tengan sentido, como un ingrediente, una hoja o una tela.
+4. Está prohibido poner texto, letras, logos nuevos, marcos o stickers, y también usar brillos falsos, colores saturados, fondos recargados o efectos de neón. Tampoco se ven lámparas, sombrillas ni equipos de fotografía: solo se nota la luz.
+5. Si es un plato de restaurante, el plato es el protagonista y ocupa buena parte de la foto, en una mesa bonita con luz de ventana de lado. Lo que estaba alrededor solo se queda si ayuda; si estorba, sale.
+6. Si es la fachada de un local, conservas el mismo local sin cambiarle nada y solo mejoras el cielo, la luz de tarde y la limpieza.
+7. La foto sale vertical (4:5).
+8. No hagas preguntas: genera la foto de una vez.
+9. Al final, en una sola línea, ofrece: &quot;¿Quieres otra versión con fondo claro, oscuro o en un ambiente?&quot;</pre></section>
+
+<section class="paso"><h2><span class="n">2</span>Abre Gemini</h2>
+<p>Entra con tu Gmail, el mismo de tu celular. Sin cuenta no deja subir fotos.</p>
+<a class="btn blan" id="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir Gemini</a></section>
+
+<section class="paso"><h2><span class="n">3</span>Sube tu foto y pega el texto</h2>
+<p>Toca el <b>+</b>, escoge la foto de tu producto, pega el texto y envía. En menos de un minuto tienes tu foto.</p></section>
+
+<div class="tip"><b>¿Quieres otra?</b> Escríbele: «otra con fondo oscuro» o «otra en una mesa de madera».<br><br><b>Para que quede mejor:</b> toma la foto con luz de ventana, sin flash, con el lente limpio y el producto completo. Funciona mejor con productos y platos que con fachadas.</div>
+
+<footer>Joaquín Rojas Peña · Joako Estratega · <a href="https://wa.me/573028662556?text=Hola%20Joako%2C%20estuve%20en%20la%20charla%20Digitalizate%20desde%20cero">WhatsApp +57 302 866 2556</a><br>
+Esta página mide visitas y clics de forma anónima (Google Analytics, Meta y Microsoft Clarity). No guarda lo que escribes. <a href="https://joakoestratega.com/politica-de-privacidad/">Política de privacidad</a></footer>
+</main>
+<script>
+document.getElementById('copiar').addEventListener('click', function () {
+  var t = document.getElementById('prompt').innerText, ok = document.getElementById('ok');
+  function listo() { ok.textContent = 'Copiado. Ahora abre Gemini.'; if (window.medir) window.medir('copiar_prompt'); }
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(listo, viejo); } else { viejo(); }
+  function viejo() { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); listo(); } catch (e) { ok.textContent = 'Mantén presionado el texto para copiarlo.'; } a.remove(); }
+});
+document.getElementById('gemini').addEventListener('click', function () { if (window.medir) window.medir('abrir_gemini'); });
+</script>
+<script src="/assets/medir.js" data-pagina="fotos" defer></script>
+</body></html>
