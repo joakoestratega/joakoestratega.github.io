@@ -264,7 +264,7 @@ body{padding-bottom:140px}
 <div class="ed-envio" id="ed-envio" hidden><span id="ed-cuenta"></span><a id="ed-wa" target="_blank" rel="noopener">Enviar los cambios</a><button id="ed-borrar" type="button">Descartar</button></div>
 <script>
 (function () {
-  var WA = '573124146643', CLAVE = 'cambios-mapa-anyvitalpiel';
+  var WA = '573028662556', CLAVE = 'cambios-mapa-anyvitalpiel';
   var tarjetas = [].slice.call(document.querySelectorAll('.cod')).filter(function (c) { return /^VP /.test(c.textContent.trim()); })
     .map(function (c) { return { nombre: c.textContent.trim(), caja: c.nextElementSibling }; })
     .filter(function (t) { return t.caja && t.caja.classList.contains('texto'); });
