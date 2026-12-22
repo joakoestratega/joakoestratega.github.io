@@ -103,8 +103,8 @@ document.addEventListener('click', (e) => {
   if (e.target === lb) { lb.classList.remove('on'); lb.innerHTML = ''; }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('lb').classList.remove('on'); $('lb').innerHTML = ''; } });
-// Mismo registro que Joako Editor: solo escribe, nunca devuelve datos ([SEG] 2026-09-17).
-const API = 'https://editor-9qb.pages.dev/api/registro';
+// Registro en la hoja de Google de Joako Estratega (Apps Script). Solo escribe, nunca devuelve datos.
+const API = 'https://script.google.com/macros/s/AKfycbxc4Gjiidf8EM6OZBXWmQPJqQkKMoWToTtS0y0brxLHPubeaX-pyqoyW4962kSErmzy/exec';
 const AVISO = 'taller-2026-10-v1', VERSION = 'taller-mkt-web-2026-10-22', LLAVE = 'taller-mkt-2026';
 function abrir() { $('puerta').hidden = true; $('material').hidden = false; window.scrollTo(0, 0); }
 try { if (localStorage.getItem(LLAVE)) abrir(); } catch (e) {}
@@ -116,8 +116,8 @@ $('f').addEventListener('submit', (ev) => {
   if ((telefono.match(/\d/g) || []).length < 7) return decir('Escribe un WhatsApp con el que podamos ubicarte.');
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(correo)) return decir('Revisa el correo: parece que le falta algo.');
   if (!$('acepto').checked) return decir('Marca la casilla para autorizar el uso de tus datos.');
-  fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-    body: JSON.stringify({ nombre, telefono, correo, acepto: true, aviso: AVISO, version: VERSION, trampa: $('empresa').value || '' }) }).catch(() => {});
+  if (!$('empresa').value) fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true,
+    body: JSON.stringify({ producto: 'taller', nombre, whatsapp: telefono, email: correo, acepto: 'Sí', aviso: AVISO, version: VERSION, estado: 'Registrado' }) }).catch(() => {});
   if (window.medir) { window.medir('registro'); try { fbq('track', 'Lead', { content_name: 'taller' }); gtag('event', 'generate_lead', { regalo: 'taller' }); } catch (e) {} }
   try { localStorage.setItem(LLAVE, '1'); } catch (e) {}
   abrir();
